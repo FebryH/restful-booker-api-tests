@@ -14,6 +14,7 @@ This is a Postman collection that shows how I test a REST API: login, CRUD, PUT 
 - Postman environment: base_url kept in an environment, not in the collection
 
 ## Findings (see Notes)
+ Full report for the three bugs : [bug-reports.md](bug-reports.md)
 - [Observation] Login with a wrong password returns 200 with a "reason" message and no token. Expected: 401. Check request "Create token - wrong password" for detail.
 - [Observation] Create booking without lastname returns 500. Expected: 400. Check request "Create booking - missing lastname" for detail.
 - [Observation] Wrong method on /booking/{id} returns 404. Expected: 405. This finding can be checked by opening request "Get booking by id" and changing the method from GET to POST.
@@ -28,6 +29,7 @@ This is a Postman collection that shows how I test a REST API: login, CRUD, PUT 
   - [Question] Price 999999999999 was accepted (200). Question for the implementation on the restful-booker public API: is there a maximum price?
   - [Bug] Price as text ("abc") was accepted (200), and totalprice came back as null. Bug found : a wrong type should be refused with 400, and the data was silently lost.
   - [Bug] Checkout before checkin (checkin 2026-12-10, checkout 2026-12-01) was accepted (200). Bug found : nothing checks that checkout comes after checkin.
+  - The same three problems (negative price, text price, checkout before checkin) also occur on "Update booking" (PATCH) and "Update booking - full (PUT)"
 
 ## Notes
 - The tests assert the actual behaviour of the API, so the Collection Runner stays green even where a finding says the API is wrong. The expected behaviour for each finding is written in Findings.
