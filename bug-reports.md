@@ -1,6 +1,6 @@
-'''Title: [Create Booking] Request with negative price body (for example "-1") is accepted
+'''Title: [Create booking] Request with negative price body (for example "-1") is accepted
 Environment: Restful-booker public API, Postman 12.40.3, date 2026-12-26
-Severity / Priority: [High] / [High] - the logic if this request could mean the business pays the customer
+Severity / Priority: [High] / [High] - This could mean the business pays the customer
 Precondition: None
 Steps to reproduce:
 1. In Postman, open the request "Create booking - price negative" (POST /booking)
@@ -13,7 +13,7 @@ Evidence: request "Create booking - price negative" in the collection; status 20
 Impact: The order accepted with negative price and the order registered as successful by the system (200 status)
 Notes: 
 1. There is no written specification, so the expected outcome is tested based on REST convention. 
-2. Also reproducible with 'Update booking' (PATCH) and 'Update booking - full (PUT)"'''
+2. Also reproducible with "Update booking" (PATCH) and "Update booking - full (PUT)"'''
 ---
 '''Title: [Create booking] Text value in totalprice ("abc") is accepted and saved as null
 Environment: Restful-booker public API, Postman 12.40.3, date 2026-12-26
@@ -30,9 +30,9 @@ Evidence: request "Create booking - price text" in the collection; status 200 in
 Impact: the booking is created, the price is silently lost, and the client is told the request succeeded.
 Notes: 
 1. There is no written specification, so the expected outcome is tested based on REST convention. 
-2. Also reproducible with 'Update booking' (PATCH) and 'Update booking - full (PUT)"'''
+2. Also reproducible with "Update booking" (PATCH) and "Update booking - full (PUT)"'''
 ---
-'''Title: [Create Booking] Request with checkout date before checkin date data is accepted
+'''Title: [Create booking] Request with checkout date before checkin date data is accepted
 Environment: Restful-booker public API, Postman 12.40.3, date 2026-12-26
 Severity / Priority: [Medium] / [Medium] - the issue is related to impossible date parameter in the request but this does not affect the core parameter that affect finance or the core sales feature.
 Precondition: None
@@ -47,4 +47,4 @@ Evidence: request "Create booking - checkout before checkin" in the collection; 
 Impact: The order accepted with checkout date earlier than the checkin date and the order registered as successful by the system (200 status)
 Notes: 
 1. There is no written specification, so the expected outcome is tested based on REST convention. 
-2. Also reproducible with 'Update booking' (PATCH) and 'Update booking - full (PUT)"'''
+2. Also reproducible with "Update booking" (PATCH) and "Update booking - full (PUT)"'''
