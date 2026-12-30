@@ -11,7 +11,9 @@ This is a Postman collection that shows how I test a REST API: login, CRUD, PUT 
 - Authorization on update: no login, wrong password, wrong token (all answered 403)
 - Delete booking (DELETE): delete, then get the deleted booking
 - Boundary values: price 0, negative, very large and text; checkout before checkin
+- Security check : read without login, delete without token, and en extra property on create.
 - Postman environment: base_url kept in an environment, not in the collection
+
 
 ## Findings (see Notes)
  Full report for the three bugs : [bug-reports.md](bug-reports.md)
@@ -30,6 +32,10 @@ This is a Postman collection that shows how I test a REST API: login, CRUD, PUT 
   - [Bug] Price as text ("abc") was accepted (200), and totalprice came back as null. Bug found : a wrong type should be refused with 400, and the data was silently lost.
   - [Bug] Checkout before checkin (checkin 2026-12-10, checkout 2026-12-01) was accepted (200). Bug found : nothing checks that checkout comes after checkin.
   - The same three problems (negative price, text price, checkout before checkin) also occur on "Update booking" (PATCH) and "Update booking - full (PUT)"
+- Security test
+  - [Question] GET /booking and GET /booking/{id} work without login (200) and show firstname, so anyone can list the IDs and read the bookings. Question: is public read intended? The API has no user accounts, so a true BOLA test is not possible.
+  - [Observation] DELETE without a token is refused with 403 and the booking stays. Same observation as the update tests (401 is more usual for a missing login), and the protection itself works.
+  - [Observation] an extra property (“role”: “admin”) on Create booking is accepted (200) but is not shown in the response, so the API seems to ignore unknown fields.  
 
 ## Notes
 - The tests assert the actual behaviour of the API, so the Collection Runner stays green even where a finding says the API is wrong. The expected behaviour for each finding is written in Findings.
@@ -42,7 +48,7 @@ This is a Postman collection that shows how I test a REST API: login, CRUD, PUT 
 1. Import the collection (Restful-booker.postman_collection.json) and environment (Restful-booker public.postman_environment.json) to the Postman application.
 2. Select the environment and make sure it shows "Restful-booker public".
 3. Open the collection runner.
-4. Ensure that the Environment is "Restful-booker public" and all 22 requests selected.
+4. Ensure that the Environment is "Restful-booker public" and all 26 requests selected.
 4. Click "Start run".
 
 ## Tools
